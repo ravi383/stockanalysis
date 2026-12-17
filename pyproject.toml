@@ -1,0 +1,31 @@
+[project]
+name = "rtd"
+version = "0.1.0"
+description = "Data-driven Indian equity research and recommendation API"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+	"fastapi>=0.115,<1.0",
+	"growwapi>=1.5.0",
+	"pyotp>=2.12.2",
+	"uvicorn[standard]>=0.34,<1.0",
+	"yf>=0.0.6",
+	"yfinance>=1.7.0",
+]
+
+[project.optional-dependencies]
+dev = [
+	"httpx>=0.28,<1.0",
+	"pytest>=8.3,<9.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[project.scripts]
+rtd = "rtd:main"
+
+[build-system]
+requires = ["uv_build>=0.12.16,<0.13.0"]
+build-backend = "uv_build"
